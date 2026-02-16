@@ -3,9 +3,20 @@
 ## 1. Deployment Checklist
 1. Repository is pushed to GitHub.
 2. Vercel project imported from GitHub.
-3. Framework preset is **Other**.
-4. Root directory is repository root.
-5. Deployment completes without build/runtime import errors.
+3. Framework preset is **Other** (not Express).
+4. Root directory is `./` (repo root).
+5. Build and Output overrides are disabled (defaults/blank).
+6. Deployment completes without build/runtime import errors.
+
+## 1.1 If You See `functions` + `builds` Error
+Error text:
+`The functions property cannot be used in conjunction with the builds property.`
+
+Resolution:
+1. Ensure your latest `vercel.json` is deployed and does **not** contain `builds`.
+2. Keep modern config only: `functions` + rewrites + headers.
+3. Redeploy from latest commit.
+4. If Vercel cached previous settings, trigger a fresh deploy after syncing project settings.
 
 ## 2. Required URL Checks
 After each deploy, verify:
@@ -70,3 +81,15 @@ node test-vercel-local.js
 ```
 
 If these pass, GitHub-import deployment should be stable.
+
+## 8. Vercel UI Settings (Current Screen Mapping)
+For the screen with Application Preset, Root Directory, Build and Output Settings, Environment Variables:
+1. Application Preset: choose **Other**.
+2. Root Directory: keep `./`.
+3. Build and Output Settings: leave as default/disabled.
+4. Environment Variables: optional overrides only:
+   - `MOVIESDRIVE_API`
+   - `CACHE_TTL`
+   - `REQUEST_TIMEOUT`
+   - `MAX_CONCURRENT_REQUESTS`
+5. Click **Deploy**.

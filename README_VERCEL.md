@@ -8,7 +8,8 @@ Import repository in Vercel and click Deploy. No manual server process needed.
 ## Preconfigured Files
 - `api/index.js`: serverless entrypoint adapter
 - `src/index.js`: exports Express app and only listens when run directly
-- `vercel.json`: routes all requests to `api/index.js` with CORS headers
+- `vercel.json`: modern config (`functions` + rewrites/headers, no legacy `builds`)
+- `vercel.json` also sets `"framework": null` so Vercel treats this as **Other**
 
 ## Deploy Steps
 1. Push code to GitHub branch (typically `main`).
@@ -16,9 +17,19 @@ Import repository in Vercel and click Deploy. No manual server process needed.
 3. Click **Add New Project**.
 4. Import `premiumytgemini/moviesdrive-stremio`.
 5. Configure:
-   - Framework Preset: **Other**
-   - Root Directory: repo root
+   - Framework Preset: **Other** (if currently set to Express, switch to Other)
+   - Root Directory: `./`
+   - Build and Output Settings: keep overrides disabled (leave empty/default)
 6. Click **Deploy**.
+
+## Common Deploy Error
+If Vercel shows:
+`The functions property cannot be used in conjunction with the builds property`
+
+Then your project is reading an old config. This repo now uses modern config only.
+1. Ensure latest commit with updated `vercel.json` is pushed.
+2. Redeploy from latest commit.
+3. If needed, trigger a fresh deployment in Vercel after syncing settings.
 
 ## Recommended Environment Variables (Optional)
 - `MOVIESDRIVE_API=https://new1.moviesdrive.surf`

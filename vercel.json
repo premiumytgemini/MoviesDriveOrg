@@ -1,12 +1,7 @@
 {
   "version": 2,
+  "framework": null,
   "name": "moviesdrive-stremio-addon",
-  "builds": [
-    {
-      "src": "api/index.js",
-      "use": "@vercel/node"
-    }
-  ],
   "rewrites": [
     {
       "source": "/(.*)",

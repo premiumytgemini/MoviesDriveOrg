@@ -32,11 +32,16 @@ Examples:
 1. Push this repo to GitHub.
 2. In Vercel, click **Add New Project**.
 3. Import `premiumytgemini/moviesdrive-stremio`.
-4. Framework Preset: **Other**.
-5. Root Directory: repository root.
-6. Click **Deploy**.
+4. Framework Preset: **Other** (not Express).
+5. Root Directory: `./` (repository root).
+6. Build and Output Settings: keep defaults/disabled.
+7. Click **Deploy**.
 
 No manual server start command is required on Vercel.
+
+If Vercel shows:
+`The functions property cannot be used in conjunction with the builds property`
+make sure the latest `vercel.json` is deployed (this repo uses modern config without `builds`) and redeploy from latest commit.
 
 ## Environment Variables
 Optional (safe defaults exist):
